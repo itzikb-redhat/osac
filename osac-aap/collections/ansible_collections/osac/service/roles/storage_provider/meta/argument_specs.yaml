@@ -105,6 +105,19 @@ argument_specs:
           On vmaas, ensure_storage_class and teardown_cluster_storage fail for any
           other provider before a provider role runs. Names are compared the same
           way as storage_provider_guest_native_providers.
+      storage_provider_caas_skip_providers:
+        type: list
+        elements: str
+        required: false
+        description: >
+          Providers excluded from the caas target entirely: no role runs, and
+          no StorageClass or operator is installed on the guest for their
+          tiers. Set to [lvms] in CaaS-only deployments that keep the local
+          tier registered for VMaaS disk tests. Names are compared the same way
+          as storage_provider_guest_native_providers. When the variable is not
+          set explicitly, the role default reads the comma-separated
+          STORAGE_PROVIDER_CAAS_SKIP_PROVIDERS environment variable and
+          resolves to an empty list when it is unset.
       storage_provider_target_kubeconfig:
         type: str
         required: false
